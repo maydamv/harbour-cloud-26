@@ -86,9 +86,9 @@ async def take_payment(req: PaymentRequest) -> str:
         activity.logger.info(f"charged order {req.order_id} -> {payment_id}")
         return payment_id
 
-    # Simulated charge (default for demos): idempotency key is the payment id.
+    # Simulated charge (default for demos): the idempotency key IS the payment id.
     activity.logger.info(f"charged order {req.order_id} (simulated, attempt {attempt})")
-    return f"pay-{req.idempotency_key}"
+    return req.idempotency_key
 
 
 @activity.defn

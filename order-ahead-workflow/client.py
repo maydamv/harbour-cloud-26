@@ -73,7 +73,7 @@ async def cmd_signal(order_id: str, name: str) -> None:
 async def cmd_status(order_id: str) -> None:
     client = await connect()
     handle = client.get_workflow_handle(order_id)
-    state = await handle.query("status")
+    state = await handle.query(OrderWorkflow.status)
     print(f"order {order_id}: status={state.status} price={state.price} "
           f"payment={state.payment_id} note={state.note!r}")
 

@@ -105,3 +105,12 @@ python client.py signal order-f6 collect    # -> COMPLETED
 
 Because the completed payment activity is replayed from history (not re-run) and
 the Idempotency-Key is stable, the restart never produces a second charge.
+
+`demo_f6.py` automates exactly this against a running `temporal server start-dev`:
+it drives one order to `BREWING`, kills worker A, starts worker B, finishes the
+order, and asserts the payment activity ran **once** across the crash:
+
+```bash
+temporal server start-dev          # in one terminal
+.venv/Scripts/python demo_f6.py    # in another
+```
